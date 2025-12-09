@@ -1,0 +1,336 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="utf-8" />  
+<meta name="viewport" content="width=device-width,initial-scale=1" />  
+<title>Surendar ❤️ Ammu — 6th Anniversary</title>  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">  <style>  
+  :root{  
+    --bg-1:#000;  
+    --bg-2:#0a0010;  
+    --accent:#ff2d6f;  
+    --accent-2:#ff79b7;  
+    --text-soft:#ffdff0;  
+  }  
+  
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif}  
+  html,body{height:100%}  
+  body{  
+    min-height:100vh;  
+    background:  
+      radial-gradient(1200px 600px at 10% 10%, rgba(255,45,111,0.06), transparent),  
+      radial-gradient(1000px 500px at 90% 90%, rgba(255,121,192,0.035), transparent),  
+      linear-gradient(180deg, var(--bg-1), var(--bg-2));  
+    color:var(--text-soft);  
+    overflow-x:hidden;  
+  }  
+  
+  /* canvas for fireworks sits behind content */  
+  #fireworksCanvas {  
+    position:fixed; inset:0; z-index:0; pointer-events:none;  
+  }  
+  
+  .wrap{max-width:980px;margin:20px auto;padding:18px; position:relative; z-index:2;}  
+  
+  /* header with logo + neon title */  
+  header{  
+    display:flex; align-items:center; gap:14px;  
+    text-align:left;margin-bottom:18px;  
+    padding:14px 18px;border-radius:14px;  
+    background:linear-gradient(90deg, rgba(255,45,111,0.12), rgba(255,121,183,0.06));  
+    border:1px solid rgba(255,45,111,0.08);  
+    box-shadow:0 12px 40px rgba(0,0,0,0.5);  
+  }  
+  header .logo{width:56px;height:56px;border-radius:12px;object-fit:cover;border:2px solid rgba(255,255,255,0.06)}  
+  header .title{  
+    flex:1;  
+  }  
+  header h1{  
+    font-size:22px;margin:0;color:#fff;  
+    letter-spacing:0.3px;  
+    text-shadow:0 0 8px rgba(255,45,111,0.18);  
+    animation: neon 2.8s ease-in-out infinite;  
+  }  
+  header p{margin:4px 0 0 0;color:#ffd7ea;font-size:13px}  
+  @keyframes neon{  
+    0%,100%{ text-shadow:0 0 6px rgba(255,45,111,0.14), 0 0 20px rgba(255,121,183,0.02) }  
+    50%{ text-shadow:0 0 12px rgba(255,45,111,0.32), 0 0 36px rgba(255,121,183,0.06) }  
+  }  
+  
+  #countdown{margin-top:6px;font-weight:700;color:var(--accent);font-size:14px}  
+  
+  .card{  
+    background:rgba(255,255,255,0.02);  
+    border:1px solid rgba(255,255,255,0.04);  
+    border-radius:14px;  
+    padding:18px;margin:18px 0;  
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);  
+    backdrop-filter: blur(6px);  
+    opacity:0; transform:translateY(10px); transition:opacity 600ms ease, transform 600ms ease;  
+  }  
+  .card.visible{opacity:1; transform:none}  
+  
+  h2{color:var(--accent-2); margin-bottom:12px; text-align:center;}  
+  
+  .timeline-item{  
+    background:rgba(255,255,255,0.02);  
+    padding:12px;border-radius:10px;margin:10px 0;border-left:4px solid rgba(255,45,111,0.3);  
+  }  
+  
+  .neon-frame{border-radius:12px;padding:6px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,45,111,0.08);}  
+  
+  .slideshow{position:relative;width:100%;height:260px;overflow:hidden;border-radius:12px;}  
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 0.8s;}  
+  .slide.active{opacity:1}  
+  .slide img{width:100%;height:100%;object-fit:cover}  
+  .caption{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.4);padding:6px 10px;border-radius:8px;font-size:14px;color:#fff}  
+  
+  /* love letter */  
+  .loveWrap{padding:0px}  
+  #loveLetter{  
+    white-space:normal !important;  
+    line-height:1.8;  
+    font-size:15px;  
+    color:#ffdfe8;  
+    padding:5px;border-radius:10px;background:linear-gradient(180deg, rgba(255,45,111,0.03), rgba(255,45,111,0.02));  
+    border:1px solid rgba(255,45,111,0.06);  
+  }  
+  .handwriting span{display:inline-block;opacity:0;transform:translateY(4px)}  
+  @keyframes fadeChar{to{opacity:1;transform:none}}  
+  
+  /* floating hearts container (behind content but above canvas) */  
+  .hearts {  
+    position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden;  
+  }  
+  .hearts .small{  
+    position:absolute; bottom:-40px; font-size:20px; opacity:0.6; animation:floatUp linear infinite;  
+  }  
+  @keyframes floatUp{  
+    0%{transform:translateY(0) scale(0.9); opacity:0.6}  
+    100%{transform:translateY(-120vh) scale(1.15); opacity:0}  
+  }  
+  
+  /* heart tap */  
+  .heartTap{ position:fixed; font-size:22px; pointer-events:none; z-index:9999; animation:tapPop .8s ease forwards}  
+  @keyframes tapPop{0%{opacity:1;transform:translateY(0) scale(0.9)}100%{opacity:0;transform:translateY(-70px) scale(1.3)}}  
+  
+  /* responsive */  
+  @media(min-width:720px){  
+    header h1{font-size:26px}  
+    .slideshow{height:340px}  
+    #loveLetter{font-size:19px;padding:22px}  
+  }  
+</style>  </head>  
+<body>  <!-- fireworks canvas -->  <canvas id="fireworksCanvas"></canvas>
+
+<!-- floating hearts (will be generated by JS) -->  <div class="hearts" aria-hidden="true"></div>  <div class="wrap">    <header>  
+    <img src="photoav.png" alt="couple logo" class="logo" onerror="this.style.display='none'">  
+    <div class="title">  
+      <h1>Happy 6th Anniversary — Ammu ❤️</h1>  
+      <p>With all my love, Surendar</p>  
+      <div id="countdown"></div>  
+    </div>  
+  </header>    <!-- LOVE LETTER --> 
+   <section class="card">  
+    <h2>🎥 Special Moments</h2>  
+    <div class="neon-frame">  
+      <video controls width="100%"><source src="video2.mp4" type="video/mp4"></video>  
+    </div>  
+  </section> 
+  <section class="card visible">  
+    <h2>💌 My Love Letter</h2>  
+    <div class="neon-frame loveWrap">  
+      <div class="handwriting" id="loveLetter">  
+My dearest Ammu,  From the first time I saw you, my heart felt something special.
+These five beautiful years with you have taught me love, patience, and joy.
+You are my shelter and my brightest smile.
+
+I promise to choose you every single day —
+in small moments, big dreams, and every heartbeat.
+
+Forever and always,
+Surendar ❤️
+</div>
+</div>
+
+  </section>    <!-- TIMELINE -->    <section class="card">  
+  <h2>🕰️ Our Timeline</h2>    <div class="timeline-item">2019 — The first look that changed everything.</div>  
+  <div class="timeline-item">2020 — More trust, more love.</div>  
+  <div class="timeline-item">2021 — Growing together.</div>  
+  <div class="timeline-item">2022 — Stronger through every moment.</div>  
+  <div class="timeline-item">2023 — Our smiles, our journey.</div>  
+  <div class="timeline-item">2024 — 5 years of love.</div>  
+  <div class="timeline-item">2025 — Stepping into our forever together. ❤️</div>  </section>    <!-- SLIDESHOW -->    <section class="card">  
+    <h2>📸 Memories Slideshow</h2>  
+    <div class="slideshow neon-frame" id="slideshow">  
+      <div class="slide active"><img src="photo1.jpg" alt=""><div class="caption">Our first endless journey</div></div>  
+      <div class="slide"><img src="photo9.jpg" alt=""><div class="caption">Unforgetable Memory</div></div>  
+      <div class="slide"><img src="photo3.jpg" alt=""><div class="caption">Love moments</div></div>  
+      <div class="slide"><img src="photo6.jpg" alt=""><div class="caption">Our Love Journey</div></div>  
+    </div>  
+     <div class="slide"><img src="photo5.jpg" alt=""><div class="caption">Beautifull Days</div></div>  
+    </div>  
+    </div>    </section>    <!-- VIDEO -->    <section class="card">  
+    <h2>🎥 Special Video</h2>  
+    <div class="neon-frame">  
+      <video controls width="100%"><source src="videos-VEED.mp4" type="video/mp4"></video>  
+    </div>  
+  </section>    <!-- SONG -->    <section class="card">  
+    <h2>🎵 Our Song</h2>  
+    <div class="neon-frame">  
+      <audio controls style="width:100%"><source src="song2.mp3" type="audio/mpeg"></audio>  
+    </div>  
+  </section>    <footer style="text-align:center;margin-top:18px;color:#ff9bc4;">  
+    Made with ❤️ — Surendar & Ammu  
+  </footer>  </div>  <script>  
+/* ----------------- COUNTDOWN ----------------- */  
+(function(){  
+  const el=document.getElementById("countdown");  
+  const target=new Date("Dec 10, 2025 00:00:00").getTime();  
+  function tick(){  
+    const diff=target-Date.now();  
+    if(diff<=0){el.textContent="🎉 Happy Anniversary Ammu! 🎉"; return;}  
+    const d=Math.floor(diff/86400000);  
+    const h=Math.floor(diff/3600000)%24;  
+    const m=Math.floor(diff/60000)%60;  
+    const s=Math.floor(diff/1000)%60;  
+    el.textContent=`⏳ ${d} Days ${h} Hrs ${m} Min ${s} Sec`;  
+  }  
+  tick(); setInterval(tick,1000);  
+})();  
+  
+/* ----------------- SLIDESHOW ----------------- */  
+(function(){  
+  let i=0; const slides=document.querySelectorAll(".slide");  
+  setInterval(()=>{ slides[i].classList.remove("active"); i=(i+1)%slides.length; slides[i].classList.add("active"); },4000);  
+})();  
+  
+/* ------------- HANDWRITING (KEEP SPACES) ------------- */  
+(function () {
+  const box = document.getElementById("loveLetter");
+  const text = box.textContent; // safer than innerHTML
+  box.innerHTML = "";
+
+  [...text].forEach((c, i) => {
+    const span = document.createElement("span");
+
+    if (c === " ") {
+  span.textContent = " ";  // normal space
+} else if (c === "\n") {
+      span.innerHTML = "<br>";
+      span.style.display = "block"; // ensure line breaks
+    } else {
+      span.textContent = c;
+    }
+
+    span.style.animation = `fadeChar 0.04s forwards ${i * 0.01}s`;
+
+    // IMPORTANT FIX FOR WRAPPING
+    span.style.display = "inline";
+
+    box.appendChild(span);
+  });
+})();
+  
+/* ----------------- HEART CURSOR (tap hearts) ----------------- */  
+(function(){  
+  const heartsList=["❤️","💖","💕","💘","💝"];  
+  function spawn(x,y){  
+    const d=document.createElement("div");  
+    d.className="heartTap"; d.textContent=heartsList[Math.floor(Math.random()*heartsList.length)];  
+    d.style.left=(x-10)+"px"; d.style.top=(y-10)+"px";  
+    document.body.appendChild(d);  
+    setTimeout(()=>d.remove(),900);  
+  }  
+  window.addEventListener("pointerdown", e => spawn(e.clientX, e.clientY), {passive:true});  
+})();  
+  
+/* ----------------- FLOATING HEARTS BACKGROUND ----------------- */  
+(function(){  
+  const container=document.querySelector(".hearts");  
+  // create several hearts with random positions/delays  
+  for(let i=0;i<10;i++){  
+    const s=document.createElement("div");  
+    s.className="small";  
+    s.style.left=(Math.random()*100)+"%";  
+    s.style.fontSize=(12+Math.random()*24)+"px";  
+    s.style.animationDuration=(8+Math.random()*8)+"s";  
+    s.style.animationDelay=(Math.random()*6)+"s";  
+    s.textContent = ["❤","💖","💕","💘","💝"][Math.floor(Math.random()*5)];  
+    container.appendChild(s);  
+  }  
+  // keep adding a few occasionally  
+  setInterval(()=>{  
+    const s=document.createElement("div");  
+    s.className="small";  
+    s.style.left=(Math.random()*100)+"%";  
+    s.style.fontSize=(12+Math.random()*20)+"px";  
+    s.style.animationDuration=(8+Math.random()*8)+"s";  
+    s.style.animationDelay="0s";  
+    s.textContent = ["❤","💖","💕","💘","💝"][Math.floor(Math.random()*5)];  
+    container.appendChild(s);  
+    setTimeout(()=>s.remove(),16000);  
+  },3000);  
+})();  
+  
+/* ----------------- FIREWORKS CANVAS ----------------- */  
+/* lightweight particle fireworks; auto bursts + on tap */  
+(function(){  
+  const canvas=document.getElementById("fireworksCanvas");  
+  const ctx=canvas.getContext("2d");  
+  function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }  
+  window.addEventListener("resize", resize); resize();  
+  
+  const particles=[];  
+  function rand(min,max){ return Math.random()*(max-min)+min; }  
+  
+  function createBurst(x,y){  
+    const hue = Math.floor(rand(330,360));  
+    const count = Math.floor(rand(18,30));  
+    for(let i=0;i<count;i++){  
+      particles.push({  
+        x, y,  
+        vx: Math.cos(i/count*Math.PI*2)*rand(1.5,6),  
+        vy: Math.sin(i/count*Math.PI*2)*rand(1.5,6),  
+        life: rand(40,90),  
+        color: `hsla(${hue+rand(-10,10)},90%,60%,1)`,  
+        alpha:1  
+      });  
+    }  
+  }  
+  
+  // auto bursts  
+  setInterval(()=> createBurst(rand(100,canvas.width-100), rand(100, canvas.height/2)), 1500);  
+  
+  // tap fires  
+  window.addEventListener("pointerdown", e => createBurst(e.clientX, e.clientY), {passive:true});  
+  
+  function tick(){  
+    ctx.clearRect(0,0,canvas.width,canvas.height);  
+    for(let i=particles.length-1;i>=0;i--){  
+      const p=particles[i];  
+      p.x+=p.vx; p.y+=p.vy;  
+      p.vy += 0.06; // gravity  
+      p.vx *= 0.995; p.vy *= 0.995;  
+      p.life--;  
+      p.alpha = p.life/100;  
+      ctx.globalAlpha = Math.max(0, p.alpha);  
+      ctx.fillStyle = p.color;  
+      ctx.beginPath(); ctx.arc(p.x,p.y, Math.max(1, p.life/20), 0, Math.PI*2); ctx.fill();  
+      if(p.life<=0) particles.splice(i,1);  
+    }  
+    ctx.globalAlpha=1;  
+    requestAnimationFrame(tick);  
+  }  
+  tick();  
+})();  
+  
+/* ----------------- SECTION FADE IN ON SCROLL ----------------- */  
+(function(){  
+  const observer = new IntersectionObserver((entries)=>{  
+    entries.forEach(e=>{  
+      if(e.isIntersecting) e.target.classList.add("visible");  
+    });  
+  }, {threshold:0.12});  
+  document.querySelectorAll(".card").forEach(c=>observer.observe(c));  
+})();  
+</script>  </body>  
+</html>
